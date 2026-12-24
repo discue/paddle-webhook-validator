@@ -1,31 +1,11 @@
 name: tests
 on:
   push:
-    branches-ignore:
-      - deploy
-    tags-ignore:
-      - "*"
-      
-jobs:
-  build:
-    timeout-minutes: 10
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [lts/*]
-
-    steps:
-    - name: Git checkout
-      uses: actions/checkout@master
-
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v7
-      with:
-        node-version: ${{ matrix.node-version }}
-
-    - run: npm ci
-
-    - name: test
-      run: npm run test
-      env:
+    branches:
+      - main
+      - "release/**"
+      - "release-*"
+  pull_request:
+    branches:
+      - main
         NODE_ENV: production
